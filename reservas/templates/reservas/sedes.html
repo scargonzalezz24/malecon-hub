@@ -1,0 +1,23 @@
+{% extends 'reservas/base.html' %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between mb-3">
+    <h1>Sedes</h1>
+    <a href="{% url 'sede_nueva' %}" class="btn btn-primary align-self-center">Nueva sede</a>
+</div>
+
+<table class="table table-striped bg-white">
+    <tr><th>#</th><th>Nombre</th><th>Ciudad</th><th></th></tr>
+    {% for sede in todas_sedes %}
+        <tr>
+            <td>{{ sede.id }}</td>
+            <td>{{ sede.nombre }}</td>
+            <td>{{ sede.ciudad }}</td>
+            <td>
+                <a href="{% url 'sede_editar' sede.id %}">Editar</a> |
+                <a href="{% url 'sede_eliminar' sede.id %}">Eliminar</a>
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+{% endblock %}

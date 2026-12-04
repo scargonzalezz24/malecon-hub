@@ -12,7 +12,16 @@
             --verde-fondo: #eef6f0;
         }
 
-        body { background-color: var(--verde-fondo) !important; color: #24362c; }
+        body {
+            background-color: var(--verde-fondo) !important;
+            color: #24362c;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        /* Que botones y formularios también usen la misma fuente */
+        button, input, select, textarea, .btn {
+            font-family: inherit;
+        }
 
         /* Barra de navegación */
         .navbar-verde { background-color: var(--verde-oscuro); }
