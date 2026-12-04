@@ -1,22 +1,35 @@
-"""
-URL configuration for malecon_hub project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/6.1/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
 from django.contrib import admin
 from django.urls import path
 
+from reservas.views import (listaSedes, nuevaSede, editarSede, eliminarSede,
+                            listaEspacios, nuevoEspacio, editarEspacio, eliminarEspacio,
+                            listaMiembros, nuevoMiembro, editarMiembro, eliminarMiembro,
+                            listaReservas, nuevaReserva, editarReserva, eliminarReserva,
+                            confirmarReserva, rechazarReserva)
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', listaReservas, name='inicio'),
+
+    path('sedes/', listaSedes, name='sedes'),
+    path('sedes/nueva/', nuevaSede, name='sede_nueva'),
+    path('sedes/editar/<int:id>/', editarSede, name='sede_editar'),
+    path('sedes/eliminar/<int:id>/', eliminarSede, name='sede_eliminar'),
+
+    path('espacios/', listaEspacios, name='espacios'),
+    path('espacios/nuevo/', nuevoEspacio, name='espacio_nuevo'),
+    path('espacios/editar/<int:id>/', editarEspacio, name='espacio_editar'),
+    path('espacios/eliminar/<int:id>/', eliminarEspacio, name='espacio_eliminar'),
+
+    path('miembros/', listaMiembros, name='miembros'),
+    path('miembros/nuevo/', nuevoMiembro, name='miembro_nuevo'),
+    path('miembros/editar/<int:id>/', editarMiembro, name='miembro_editar'),
+    path('miembros/eliminar/<int:id>/', eliminarMiembro, name='miembro_eliminar'),
+
+    path('reservas/', listaReservas, name='reservas'),
+    path('reservas/nueva/', nuevaReserva, name='reserva_nueva'),
+    path('reservas/editar/<int:id>/', editarReserva, name='reserva_editar'),
+    path('reservas/eliminar/<int:id>/', eliminarReserva, name='reserva_eliminar'),
+    path('reservas/confirmar/<int:id>/', confirmarReserva, name='reserva_confirmar'),
+    path('reservas/rechazar/<int:id>/', rechazarReserva, name='reserva_rechazar'),
 ]

@@ -192,7 +192,6 @@ def nuevaReserva(request):
             return redirect('reservas')
         else:
             return render(request, 'reservas/nueva_reserva.html', {'formaReserva': formaReserva})
-
     else:  # fase 1
         formaReserva = ReservaForm()
         return render(request, 'reservas/nueva_reserva.html', {'formaReserva': formaReserva})
@@ -206,7 +205,6 @@ def editarReserva(request, id):
             return redirect('reservas')
         else:
             return render(request, 'reservas/editar_reserva.html', {'formaReserva': formaReserva})
-
     else:  # fase 1
         reserva = Reserva.objects.get(pk=id)
         formaReserva = ReservaForm(instance=reserva)
@@ -218,3 +216,17 @@ def eliminarReserva(request, id):
         reserva.delete()
         return redirect('reservas')
     return render(request, 'reservas/eliminar_reserva.html', {'reserva': reserva})
+
+def confirmarReserva(request, id):
+    reserva = Reserva.objects.get(pk=id)
+    if request.method == "POST" and reserva.estado == 'pendiente':
+        reserva.estado = 'confirmada'
+        reserva.save()
+    return redirect('reservas')
+
+def rechazarReserva(request, id):
+    reserva = Reserva.objects.get(pk=id)
+    if request.method == "POST" and reserva.estado == 'pendiente':
+        reserva.estado = 'rechazada'
+        reserva.save()
+    return redirect('reservas')
