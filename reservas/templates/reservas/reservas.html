@@ -1,0 +1,54 @@
+{% extends 'reservas/base.html' %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between mb-3">
+    <h1>Reservas</h1>
+    <a href="{% url 'reserva_nueva' %}" class="btn btn-primary align-self-center">Nueva reserva</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input type="text" name="q" value="{{ q }}" placeholder="Buscar por miembro o espacio">
+    </div>
+    <div class="col-md-3">
+        <select name="estado">
+            <option value="">Todos los estados</option>
+            {% for valor, nombre in estados %}
+                <option value="{{ valor }}" {% if valor == estado %}selected{% endif %}>{{ nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-dark">Buscar</button>
+        <a href="{% url 'reservas' %}" class="btn btn-outline-secondary">Limpiar</a>
+    </div>
+</form>
+
+<table class="table table-striped bg-white">
+    <tr><th>#</th><th>Miembro</th><th>Espacio</th><th>Fecha</th><th>Horario</th><th>Estado</th><th></th></tr>
+    {% for reserva in todas_reservas %}
+        <tr>
+            <td>{{ reserva.id }}</td>
+            <td>{{ reserva.miembro }}</td>
+            <td>{{ reserva.espacio }}</td>
+            <td>{{ reserva.fecha|date:"d/m/Y" }}</td>
+            <td>{{ reserva.hora_inicio|time:"H:i" }} - {{ reserva.hora_fin|time:"H:i" }}</td>
+            <td>{{ reserva.get_estado_display }}</td>
+            <td>
+                {% if reserva.estado == 'pendiente' %}
+                    <form method="post" action="{% url 'reserva_confirmar' reserva.id %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-success">Confirmar</button>
+                    </form>
+                    <form method="post" action="{% url 'reserva_rechazar' reserva.id %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-warning">Rechazar</button>
+                    </form>
+                    <a href="{% url 'reserva_editar' reserva.id %}">Editar</a> |
+                {% endif %}
+                <a href="{% url 'reserva_eliminar' reserva.id %}">Eliminar</a>
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+{% endblock %}
