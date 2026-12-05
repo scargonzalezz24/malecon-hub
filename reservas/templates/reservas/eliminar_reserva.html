@@ -1,0 +1,14 @@
+{% extends 'reservas/base.html' %}
+{% block titulo %}Eliminar reserva - Malecón Hub{% endblock %}
+{% block contenido %}
+
+<div class="col-md-6">
+    <h1>Eliminar reserva</h1>
+    <p>¿Seguro que quiere eliminar <strong>{{ reserva }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        <a href="{% url 'reservas' %}" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

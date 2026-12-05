@@ -1,0 +1,14 @@
+{% extends 'reservas/base.html' %}
+{% block titulo %}Eliminar miembro - Malecón Hub{% endblock %}
+{% block contenido %}
+
+<div class="col-md-6">
+    <h1>Eliminar miembro</h1>
+    <p>¿Seguro que quiere eliminar <strong>{{ miembro }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        <a href="{% url 'miembros' %}" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

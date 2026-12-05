@@ -1,0 +1,25 @@
+{% extends 'reservas/base.html' %}
+{% block titulo %}Miembros - Malecón Hub{% endblock %}
+{% block contenido %}
+
+<div class="d-flex justify-content-between mb-3">
+    <h1>Miembros</h1>
+    <a href="{% url 'miembro_nuevo' %}" class="btn btn-primary align-self-center">Nuevo miembro</a>
+</div>
+
+<table class="table table-striped bg-white">
+    <tr><th>#</th><th>Nombre</th><th>Apellido</th><th>Email</th><th></th></tr>
+    {% for miembro in todos_miembros %}
+        <tr>
+            <td>{{ miembro.id }}</td>
+            <td>{{ miembro.nombre }}</td>
+            <td>{{ miembro.apellido }}</td>
+            <td>{{ miembro.email }}</td>
+            <td>
+                <a href="{% url 'miembro_editar' miembro.id %}">Editar</a> |
+                <a href="{% url 'miembro_eliminar' miembro.id %}">Eliminar</a>
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+{% endblock %}

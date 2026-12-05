@@ -1,0 +1,14 @@
+{% extends 'reservas/base.html' %}
+{% block titulo %}Nueva sede - Malecón Hub{% endblock %}
+{% block contenido %}
+
+<div class="col-md-6">
+    <h2>Nueva sede</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ formaSede.as_p }}
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a href="{% url 'sedes' %}" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

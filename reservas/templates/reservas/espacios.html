@@ -1,0 +1,27 @@
+{% extends 'reservas/base.html' %}
+{% block titulo %}Espacios - Malecón Hub{% endblock %}
+{% block contenido %}
+
+<div class="d-flex justify-content-between mb-3">
+    <h1>Espacios</h1>
+    <a href="{% url 'espacio_nuevo' %}" class="btn btn-primary align-self-center">Nuevo espacio</a>
+</div>
+
+<table class="table table-striped bg-white">
+    <tr><th>#</th><th>Nombre</th><th>Sede</th><th>Tipo</th><th>Capacidad</th><th>Precio por hora</th><th></th></tr>
+    {% for espacio in todos_espacios %}
+        <tr>
+            <td>{{ espacio.id }}</td>
+            <td>{{ espacio.nombre }}</td>
+            <td>{{ espacio.sede }}</td>
+            <td>{{ espacio.get_tipo_display }}</td>
+            <td>{{ espacio.capacidad }}</td>
+            <td>${{ espacio.precio_hora }}</td>
+            <td>
+                <a href="{% url 'espacio_editar' espacio.id %}">Editar</a> |
+                <a href="{% url 'espacio_eliminar' espacio.id %}">Eliminar</a>
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+{% endblock %}

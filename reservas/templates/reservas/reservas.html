@@ -1,6 +1,7 @@
 {% extends 'reservas/base.html' %}
-
+{% block titulo %}Reservas - Malecón Hub{% endblock %}
 {% block contenido %}
+
 <div class="d-flex justify-content-between mb-3">
     <h1>Reservas</h1>
     <a href="{% url 'reserva_nueva' %}" class="btn btn-primary align-self-center">Nueva reserva</a>
