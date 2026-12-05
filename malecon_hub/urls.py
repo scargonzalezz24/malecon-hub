@@ -1,15 +1,14 @@
 from django.contrib import admin
 from django.urls import path
-
-from reservas.views import (listaSedes, nuevaSede, editarSede, eliminarSede,
+from reservas.views import (inicio,
+                            listaSedes, nuevaSede, editarSede, eliminarSede,
                             listaEspacios, nuevoEspacio, editarEspacio, eliminarEspacio,
                             listaMiembros, nuevoMiembro, editarMiembro, eliminarMiembro,
                             listaReservas, nuevaReserva, editarReserva, eliminarReserva,
                             confirmarReserva, rechazarReserva)
-
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', listaReservas, name='inicio'),
+    path('', inicio, name='inicio'),
 
     path('sedes/', listaSedes, name='sedes'),
     path('sedes/nueva/', nuevaSede, name='sede_nueva'),

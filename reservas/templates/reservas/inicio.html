@@ -1,0 +1,10 @@
+{% extends 'reservas/base.html' %}
+
+{% block contenido %}
+<div class="text-center py-5">
+    <h1 class="display-4">Bienvenidos a Malecón Hub</h1>
+    <p class="lead">Espacios de trabajo por horas en Guayaquil y Samborondón.</p>
+    <a href="{% url 'reserva_nueva' %}" class="btn btn-primary btn-lg mt-2">Solicitar una reserva</a>
+    <a href="{% url 'reservas' %}" class="btn btn-outline-secondary btn-lg mt-2">Ver reservas</a>
+</div>
+{% endblock %}

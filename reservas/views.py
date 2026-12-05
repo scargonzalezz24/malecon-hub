@@ -8,6 +8,9 @@ SedeForm = modelform_factory(Sede, exclude=[])
 EspacioForm = modelform_factory(Espacio, exclude=[])
 MiembroForm = modelform_factory(Miembro, exclude=[])
 
+def inicio(request):
+    return render(request, 'reservas/inicio.html')
+
 def listaSedes(request):
     sedes = Sede.objects.all()
     context = {'todas_sedes': sedes}
