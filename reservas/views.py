@@ -1,6 +1,6 @@
 from django.forms import modelform_factory
 from django.shortcuts import render, redirect
-from django.db.models import Q
+from django.db.models import ProtectedError, Q
 from reservas.forms import ReservaForm
 from reservas.models import Sede, Espacio, Miembro, Reserva
 
@@ -38,7 +38,6 @@ def editarSede(request, id):
         sede = Sede.objects.get(pk=id)
         formaSede = SedeForm(instance=sede)
         return render(request, 'reservas/editar_sede.html', {'formaSede': formaSede})
-
 
 def eliminarSede(request, id):
     sede = Sede.objects.get(pk=id)
@@ -81,8 +80,12 @@ def editarEspacio(request, id):
 def eliminarEspacio(request, id):
     espacio = Espacio.objects.get(pk=id)
     if request.method == "POST":
-        espacio.delete()
-        return redirect('espacios')
+        try:
+            espacio.delete()
+            return redirect('espacios')
+        except ProtectedError:
+            error = 'No se puede eliminar: el espacio tiene reservas registradas.'
+            return render(request, 'reservas/eliminar_espacio.html', {'espacio': espacio, 'error': error})
     return render(request, 'reservas/eliminar_espacio.html', {'espacio': espacio})
 
 def listaMiembros(request):
@@ -119,8 +122,12 @@ def editarMiembro(request, id):
 def eliminarMiembro(request, id):
     miembro = Miembro.objects.get(pk=id)
     if request.method == "POST":
-        miembro.delete()
-        return redirect('miembros')
+        try:
+            miembro.delete()
+            return redirect('miembros')
+        except ProtectedError:
+            error = 'No se puede eliminar: el miembro tiene reservas registradas.'
+            return render(request, 'reservas/eliminar_miembro.html', {'miembro': miembro, 'error': error})
     return render(request, 'reservas/eliminar_miembro.html', {'miembro': miembro})
 
 def listaReservas(request):
@@ -163,12 +170,16 @@ def editarReserva(request, id):
         formaReserva = ReservaForm(instance=reserva)
         return render(request, 'reservas/editar_reserva.html', {'formaReserva': formaReserva})
 
-def eliminarReserva(request, id):
-    reserva = Reserva.objects.get(pk=id)
+def eliminarSede(request, id):
+    sede = Sede.objects.get(pk=id)
     if request.method == "POST":
-        reserva.delete()
-        return redirect('reservas')
-    return render(request, 'reservas/eliminar_reserva.html', {'reserva': reserva})
+        try:
+            sede.delete()
+            return redirect('sedes')
+        except ProtectedError:
+            error = 'No se puede eliminar: la sede tiene espacios registrados.'
+            return render(request, 'reservas/eliminar_sede.html', {'sede': sede, 'error': error})
+    return render(request, 'reservas/eliminar_sede.html', {'sede': sede})
 
 def listaReservas(request):
     reservas = Reserva.objects.all()
